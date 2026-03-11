@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:teccod_test/core/di/di.dart';
+import 'package:teccod_test/core/observers/bloc_observer.dart';
 import 'package:teccod_test/feature/app.dart';
 import 'package:teccod_test/feature/orders/domain/bloc/orders_bloc.dart';
 
@@ -14,7 +15,7 @@ void main() async {
   // DI initialization
   DI.init();
 
-  // Bloc.observer = AppBlocObserver();
+  Bloc.observer = AppBlocObserver();
 
   runApp(const MainApp());
 }
