@@ -27,29 +27,50 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
     emit(
       state.copyWith(
         isLoading: Optional.of(true),
-        errorMessage: Optional.absent(),
+        errorMessage: Optional.of(null),
       ),
     );
 
     try {
-      final order = await _ordersRepo.createOrder(
-        userId: event.userId,
-        serviceId: event.serviceId,
-      );
+      // To test artificial success request
+      // Delay to imitate real request time
+      await Future.delayed(const Duration(seconds: 2), () {
+        final order = OrderEntity(
+          orderId: 1,
+          status: 'success',
+          paymentUrl: 'https://www.google.com',
+        );
 
-      emit(
-        state.copyWith(
-          order: Optional.of(order),
-          isLoading: Optional.of(false),
-        ),
-      );
+        emit(
+          state.copyWith(
+            order: Optional.of(order),
+            isLoading: Optional.of(false),
+          ),
+        );
+      });
+
+      // To test network error
+      // final order = await _ordersRepo.createOrder(
+      //   userId: event.userId,
+      //   serviceId: event.serviceId,
+      // );
+
+      // emit(
+      //   state.copyWith(
+      //     order: Optional.of(order),
+      //     isLoading: Optional.of(false),
+      //   ),
+      // );
     } on ApiException catch (e) {
-      emit(
-        state.copyWith(
-          isLoading: Optional.of(false),
-          errorMessage: Optional.of(e.toString()),
-        ),
-      );
+      // Delay to imitate real request time
+      await Future.delayed(const Duration(seconds: 2), () {
+        emit(
+          state.copyWith(
+            isLoading: Optional.of(false),
+            errorMessage: Optional.of(e.toString()),
+          ),
+        );
+      });
     } catch (e) {
       emit(
         state.copyWith(

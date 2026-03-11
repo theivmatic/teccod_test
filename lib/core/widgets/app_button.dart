@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:teccod_test/core/widgets/loader.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -28,11 +29,23 @@ class AppButton extends StatelessWidget {
     );
 
     return ElevatedButton(
-      onPressed: onPressed,
+      onPressed: () {
+        if (loading) return;
+        onPressed?.call();
+      },
       style: style,
-      child: loading
-          ? CircularProgressIndicator.adaptive(strokeWidth: 2)
-          : Text(title ?? '', textAlign: .center),
+      child: Row(
+        mainAxisAlignment: .center,
+        children: [
+          loading
+              ? const AppLoader()
+              : Text(
+                  title ?? '',
+                  textAlign: .center,
+                  style: TextStyle(color: textColor),
+                ),
+        ],
+      ),
     );
   }
 }
